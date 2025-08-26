@@ -1,0 +1,25 @@
+// Анимации
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleUp {
+  from { transform: scale(0.9); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+// Подключение через миксины
+.quickmodal-modal-content {
+  @include qp-effect(fadeIn);
+  @include qp-effect(fadeOut);
+  @include qp-effect(fadeUp);
+  @include qp-effect(scaleUp);
+}

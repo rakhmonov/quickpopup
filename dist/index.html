@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickPopup Demo</title>
+  <link rel="stylesheet" href="css/quickpopup.min.css">
+</head>
+<body>
+<button data-modal="demoModal">Open Modal</button>
+
+
+<div class="quickmodal-modal" id="demoModal" aria-hidden="true">
+    <div class="quickmodal-modal-content fadeUp">
+        <h2>Заголовок модального окна</h2>
+        <p>Это пример содержимого модалки с кастомными эффектами.</p>
+    </div>
+</div>
+
+<script src="js/quickpopup.min.js"></script>
+<script>
+  QuickPopup.show('#demoModal',{
+  showEffect: 'fadeUp', // Эффект появления
+  //closeEffect: 'fadeIn', // Эффект скрытия
+  onShow: modal => console.info(`${modal.id} is shown`), // Когда окно откроется
+  onClose: modal => console.info(`${modal.id} is hidden`), // Когда окно закроется
+  openTrigger: 'data-modal', // Атрибут для кнопки открытия
+  closeTrigger: 'data-close', // Атрибут для кнопки закрытия
+  openClass: 'is-open', // Класс для открытия модалки
+  disableScroll: false, // Отключение прокрутки страницы
+  disableFocus: false, // Включение/выключение фокуса
+  awaitOpenAnimation: false, // Ожидание анимации перед открытием
+  awaitCloseAnimation: false, // Ожидание анимации перед закрытием
+  debugMode: false, // Режим отладки
+  showCloseButton: true // Включаем кнопку закрытия
+})
+</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+// Миксин для стандартной анимации
+@mixin qp-animation($name, $duration: $qp-animation-duration, $ease: $qp-animation-ease) {
+  animation: $name $duration $ease forwards;
+}
+
+// Миксин для эффектов модалки
+@mixin qp-effect($effect) {
+  &.#{ $effect } {
+    @if $effect == fadeIn {
+      @include qp-animation(fadeIn);
+    }
+    @else if $effect == fadeOut {
+      @include qp-animation(fadeOut);
+    }
+    @else if $effect == fadeUp {
+      @include qp-animation(fadeUp);
+    }
+    @else if $effect == scaleUp {
+      @include qp-animation(scaleUp);
+    }
+  }
+}

@@ -1,0 +1,45 @@
+.quickmodal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: $qp-overlay-bg;
+  z-index: $qp-overlay-z;
+}
+
+.quickmodal-modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: $qp-modal-z;
+
+  &.is-open {
+    display: flex !important;
+  }
+
+  &-content {
+    position: relative;
+    background: $qp-modal-bg;
+    border-radius: $qp-modal-radius;
+    padding: 20px;
+    min-width: 300px;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+}
+
+// Кнопка закрытия
+.quickmodal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  color: #333;
+  cursor: pointer;
+
+  &:hover {
+    color: red;
+  }
+}
